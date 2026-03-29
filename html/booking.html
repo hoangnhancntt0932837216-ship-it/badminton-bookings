@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/api.js"></script>
+<script src="auth.js"></script>
+</head>
+
+<body>
+<div class="container">
+<h2>Đặt sân</h2>
+
+<input id="court" placeholder="Tên sân">
+<input id="date" type="date" placeholder="Ngày đặt">
+<input id="time" placeholder="Khung giờ">
+
+<button onclick="book()">Đặt sân</button>
+</div>
+
+<script>
+const user=getUser();
+
+async function book(){
+  await apiPost({
+    action:"bookCourt",
+    name:user.name,
+    phone:user.phone,
+    court:court.value,
+    date:date.value,
+    time:time.value
+  });
+  alert("Đã gửi yêu cầu!");
+}
+</script>
+</body>
+</html>

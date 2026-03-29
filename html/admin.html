@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/api.js"></script>
+</head>
+
+<body>
+<h2>DUYỆT ĐẶT SÂN</h2>
+<div id="bookings"></div>
+
+<script>
+async function loadBookings(){
+  const data = await apiGet("getBookings");
+  let html="";
+
+  for(let i=1;i<data.length;i++){
+    html += `
+      <p>
+      ${data[i][1]} - ${data[i][3]} - ${data[i][4]} ${data[i][5]}
+      <button onclick="approve(${i})">Duyệt</button>
+      <button onclick="reject(${i})">Từ chối</button>
+      </p>
+    `;
+  }
+  bookings.innerHTML=html;
+}
+
+async function approve(row){
+  const res=await apiPost({action:"approveBooking",row});
+  alert(res.status);
+  loadBookings();
+}
+
+async function reject(row){
+  await apiPost({action:"rejectBooking",row});
+  loadBookings();
+}
+
+loadBookings();
+</script>
+</body>
+</html>

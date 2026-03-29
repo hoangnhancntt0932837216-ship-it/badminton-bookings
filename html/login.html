@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</head>
+
+<body>
+<div class="container">
+<h2>Đăng nhập</h2>
+
+<input id="phone" placeholder="SĐT">
+<input id="password" placeholder="Mật khẩu">
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+async function login(){
+  const res = await apiPost({
+    action:"login",
+    phone:phone.value,
+    password:password.value
+  });
+
+  if(res.status=="success"){
+    saveUser(res);
+
+    if(res.role=="admin") location.href="admin.html";
+    else location.href="courts.html";
+  }
+  else if(res.status=="wrong_password") alert("Sai mật khẩu");
+  else alert("Sai số điện thoại");
+}
+</script>
+</body>
+</html>

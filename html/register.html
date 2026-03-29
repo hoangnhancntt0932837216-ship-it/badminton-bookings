@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js"></script>
+</head>
+<body>
+    <div class="container">
+<h2>Đăng ký</h2>
+
+<input id="name" placeholder="Họ tên">
+<input id="phone" placeholder="SĐT">
+<input id="password" placeholder="Mật khẩu">
+<input id="email" placeholder="Email">
+<input id="address" placeholder="Địa chỉ">
+
+<button onclick="register()">Đăng ký</button>
+</div>
+
+<script>
+async function register(){
+  const data={
+    action:"register",
+    name:name.value,
+    phone:phone.value,
+    password:password.value,
+    email:email.value,
+    address:address.value
+  };
+
+  const res = await apiPost(data);
+  alert("Đăng ký thành công!");
+  location.href="login.html";
+}
+</script>
+</body>
+</html>
